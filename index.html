@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Buddy</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="backdrop backdrop-one"></div>
+  <div class="backdrop backdrop-two"></div>
+
+  <div class="app-shell">
+    <header class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Nearby discovery</p>
+        <h1>Food Buddy</h1>
+        <p class="hero-text">A polished nearby food finder for quick meal plans, showing restaurants, cafes, fast food, bakeries, and more within 10 km.</p>
+        <div class="hero-chips">
+          <span class="hero-chip">Live location</span>
+          <span class="hero-chip" id="radiusChip">10 km radius</span>
+          <span class="hero-chip">Distance sorted</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="hero-panel">
+          <p class="panel-label">Quick action</p>
+          <p class="panel-title">Refresh nearby food outlets</p>
+          <p class="panel-copy">Use your current location again and update both the map and the list with nearby food places.</p>
+          <label class="radius-control" for="radiusSelect">
+            <span>Search radius</span>
+            <select id="radiusSelect">
+              <option value="3000">3 km</option>
+              <option value="5000">5 km</option>
+              <option value="10000" selected>10 km</option>
+              <option value="15000">15 km</option>
+            </select>
+          </label>
+          <button id="locateBtn" type="button">Refresh Nearby</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="map-panel">
+        <div class="map-toolbar">
+          <div>
+            <p class="map-label">Map view</p>
+            <h2>Explore food outlets around you</h2>
+          </div>
+        </div>
+        <div id="map"></div>
+        <div class="info-box" id="statusBox">Finding cafes near you...</div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="sidebar-card stats-card">
+          <p class="section-label">Overview</p>
+          <h2>Nearby Food Outlets</h2>
+          <p class="sidebar-copy">Tap any card to jump to it on the map. Results are ordered from closest to farthest.</p>
+          <div class="stats" id="statsBox">Waiting for your location...</div>
+        </section>
+
+        <section class="sidebar-card list-card">
+          <div class="list-head">
+            <div>
+              <p class="section-label">Results</p>
+              <h3>Food Outlet List</h3>
+            </div>
+          </div>
+          <div class="cafe-list" id="cafeList"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
